@@ -9,6 +9,9 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] public Slider musicSlider;
     [SerializeField] public Slider sfxSlider;
 
+    [Header("Gameplay")]
+    [SerializeField] public Toggle timerToggle; // "Show Timer" on/off
+
     // Lookup when needed
     private AudioController audioController => AudioController.Instance;
 
@@ -18,6 +21,7 @@ public class SettingsMenu : MonoBehaviour
         masterSlider.onValueChanged.AddListener(v => audioController.SetMasterVolume(v));
         musicSlider.onValueChanged.AddListener(v => audioController.SetMusicVolume(v));
         sfxSlider.onValueChanged.AddListener(v => audioController.SetSFXVolume(v));
+        if (timerToggle != null) timerToggle.onValueChanged.AddListener(v => GameController.Instance.SetShowTimer(v));
     }
     // Syncs sliders to stored values 
     void OnEnable()
@@ -25,6 +29,7 @@ public class SettingsMenu : MonoBehaviour
         masterSlider.value = audioController.MasterVolume;
         musicSlider.value = audioController.MusicVolume;
         sfxSlider.value = audioController.SFXVolume;
+        if (timerToggle != null) timerToggle.SetIsOnWithoutNotify(GameController.Instance.getShowTimer());
     }
 
     private void GoMainMenu()
