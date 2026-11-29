@@ -17,8 +17,11 @@ public class GameController : MonoBehaviour
     private bool playerIsAlive = true;
 
     [Header("Timer")]
+    // Total run time: only counts while inside a level, keeps counting across levels, reset by resetGame()
     public float globalTimer = 0f;
     public TMP_Text timerText;
+    [SerializeField] private GameObject timerPanel; // Box behind the timer text; defaults to the text's parent
+    private bool showTimer = true; // Player setting, saved in PlayerPrefs
 
 
     [Header("Masks Info")]
@@ -62,6 +65,8 @@ public class GameController : MonoBehaviour
         DontDestroyOnLoad(this.gameObject);  // Controller persists between scenes
 
         currentSceneName = SceneManager.GetActiveScene().name;
+
+        SetShowTimer(PlayerPrefs.GetInt("ShowTimer", 1) == 1);
     }
 
     void Update()
@@ -73,8 +78,12 @@ public class GameController : MonoBehaviour
         }
 
 
-        // Update timer and timer display
-        globalTimer += Time.deltaTime;
+        // Only count time while in a level, so the timer starts when a level is entered and pauses in menus.
+        // Pausing also stops it, since Time.deltaTime is 0 while timeScale is 0.
+        if (IsInLevel())
+        {
+            globalTimer += Time.deltaTime;
+        }
         timerText.text = "TIME: " + Mathf.Floor(globalTimer / 60).ToString("00") + ":" + Mathf.FloorToInt(globalTimer % 60).ToString("00");
 
     }
@@ -227,6 +236,29 @@ public class GameController : MonoBehaviour
         return currentSceneName;
     }
 
+    // ASSUMES EACH LEVEL'S SCENE NAME STARTS WITH EITHER "Hard" OR "Easy" (same as LoadSceneByName)
+    private bool IsInLevel()
+    {
+        string activeScene = SceneManager.GetActiveScene().name;
+        return activeScene.StartsWith("Easy") || activeScene.StartsWith("Hard");
+    }
+
+    // Shows or hides the timer and saves the choice. Called by the "Show Timer" toggle in settings
+    public void SetShowTimer(bool show)
+    {
+        showTimer = show;
+        PlayerPrefs.SetInt("ShowTimer", show ? 1 : 0);
+
+        // Hide the whole timer box, not just the text
+        if (timerPanel == null) timerPanel = timerText.transform.parent.gameObject;
+        timerPanel.SetActive(show);
+    }
+
+    public bool getShowTimer()
+    {
+        return showTimer;
+    }
+
     public void setLastCheckpoint(int newID, Vector3 pos)
     {
 
@@ -314,6 +346,8 @@ public class GameController : MonoBehaviour
     public void resetGame()
     {
         // resets game once they have completed it
+
+        globalTimer = 0f; // Restarting the game restarts the run timer
 
         setHasComedyMask(false);
         setHasTragedyMask(false);
