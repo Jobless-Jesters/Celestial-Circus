@@ -13,6 +13,10 @@ public class BalloonAnimal : MonoBehaviour
     public TMP_Text hintText;
     public SpriteRenderer spriteRenderer;
     public Animator animator;
+
+    public GameObject spotlight1;
+    public GameObject spotlight2; 
+
     public String mask; // Which mask this balloon animal belongs to. LOWERCASE NAMES
     public UnityEvent onClick;
     private bool playerInRange;
@@ -61,7 +65,7 @@ public class BalloonAnimal : MonoBehaviour
             // Wait for balloon pop animation to finish before ending the level
             animator.SetTrigger("pop");
             AudioController.Instance.PlayLevelSelectSFX();
-            StartCoroutine(playLevelEndAnimation());
+            //StartCoroutine(playLevelEndAnimation());
         }
     }
 
@@ -83,11 +87,23 @@ public class BalloonAnimal : MonoBehaviour
         }
     }
 
-    private IEnumerator playLevelEndAnimation()
+    private void playLevelEndAnimation()
     {
-        yield return new WaitForSecondsRealtime(1.1f);
+        onClick.Invoke();
+    }
+
+    private void turnOffSpotlights()
+    {
+        spotlight1.gameObject.SetActive(false);
+        spotlight2.gameObject.SetActive(false);
+    }
+    /* private IEnumerator playLevelEndAnimation()
+    {
+        yield return new WaitForSecondsRealtime(0.41f);
 
         // Invoke the level cutscene
         onClick.Invoke();
-    }
+    } */
+
+
 }
