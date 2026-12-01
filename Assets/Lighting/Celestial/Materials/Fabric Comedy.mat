@@ -45,6 +45,6 @@ Material:
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _Flip: {r: 1, g: 1, b: 1, a: 1}
-    - _MetalColor: {r: 1, g: 0.8862745, b: 0.6901961, a: 1}
+    - _MetalColor: {r: 1, g: 0.8235294, b: 0.47843137, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []

@@ -41,10 +41,10 @@ Material:
     - _FoldStrength: 1.05
     - _FoldWidth: 0.01
     - _MetalStrength: 0.5
-    - _SilverAmount: 0
+    - _SilverAmount: 0.6
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _Flip: {r: 1, g: 1, b: 1, a: 1}
-    - _MetalColor: {r: 1, g: 0.8862745, b: 0.6901961, a: 1}
+    - _MetalColor: {r: 0.9411765, g: 0.8627451, b: 0.65882355, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
