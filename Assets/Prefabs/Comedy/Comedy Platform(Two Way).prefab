@@ -95,6 +95,7 @@ GameObject:
   - component: {fileID: 4842068561172608726}
   - component: {fileID: 2827048004991241037}
   - component: {fileID: 8414364104965208794}
+  - component: {fileID: 3728248432392483185}
   m_Layer: 3
   m_Name: Comedy Platform(Two Way)
   m_TagString: Untagged
@@ -253,6 +254,30 @@ MonoBehaviour:
   dropSpeed: 2
   reenableMargin: 0.11
   barMaterial: 1
+--- !u!114 &3728248432392483185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4644750431237352561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7b475617486142ea9ed9a75758dda1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  edgeMaterial: {fileID: 2100000, guid: e6f4d38273b934f49ac67439e4160a9f, type: 2}
+  shadowMaterial: {fileID: 2100000, guid: 14614e42bd7464defb01713ed2064e81, type: 2}
+  rimColor: {r: 0.9019608, g: 0.9254902, b: 1, a: 0.8}
+  shadowColor: {r: 0.01, g: 0.015, b: 0.05, a: 0.5}
+  rimThickness: 0.1
+  washDepth: 0
+  washStrength: 0.3
+  shadowDepth: 0
+  edgeLayer: Platforms
+  edgeOrder: 2
+  shadowLayer: DecorBack
+  shadowOrder: 20
 --- !u!1 &6784651626191843347
 GameObject:
   m_ObjectHideFlags: 0

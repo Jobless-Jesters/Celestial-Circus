@@ -200,6 +200,49 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6598358165798209698, guid: 2153c8f61ab72ba4ea3e48d89af436b1, type: 3}
   m_PrefabInstance: {fileID: 13447120}
   m_PrefabAsset: {fileID: 0}
+--- !u!21 &19606364
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Custom/2D_Sprite_Shader
+  m_Shader: {fileID: 4800000, guid: 9c8c68ac275084a468cdcd23360fb6cb, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _AlphaTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - PixelSnap: 0
+    - _BlendOp: 0
+    - _DestinationBlend: 1
+    - _EnableExternalAlpha: 0
+    - _SourceBlend: 1
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Flip: {r: 1, g: 1, b: 1, a: 1}
+    - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
 --- !u!1001 &24363212
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1399,6 +1442,7 @@ GameObject:
   - component: {fileID: 129716634}
   - component: {fileID: 129716633}
   - component: {fileID: 129716632}
+  - component: {fileID: 129716637}
   m_Layer: 3
   m_Name: Floors
   m_TagString: Untagged
@@ -3170,6 +3214,30 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!114 &129716637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 129716630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7b475617486142ea9ed9a75758dda1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  edgeMaterial: {fileID: 2100000, guid: e6f4d38273b934f49ac67439e4160a9f, type: 2}
+  shadowMaterial: {fileID: 2100000, guid: 14614e42bd7464defb01713ed2064e81, type: 2}
+  rimColor: {r: 0.9019608, g: 0.9254902, b: 1, a: 0.72}
+  shadowColor: {r: 0.01, g: 0.015, b: 0.05, a: 0.5}
+  rimThickness: 0.16
+  washDepth: 1.5
+  washStrength: 0.34
+  shadowDepth: 1.8
+  edgeLayer: Platforms
+  edgeOrder: 2
+  shadowLayer: DecorBack
+  shadowOrder: 20
 --- !u!1001 &134624937
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11209,49 +11277,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1607988528195437301, guid: 8e4b4490343823147ade54cbe9e09047, type: 3}
   m_PrefabInstance: {fileID: 478215529}
   m_PrefabAsset: {fileID: 0}
---- !u!21 &485587225
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Custom/2D_Sprite_Shader
-  m_Shader: {fileID: 4800000, guid: 9c8c68ac275084a468cdcd23360fb6cb, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _AlphaTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - PixelSnap: 0
-    - _BlendOp: 0
-    - _DestinationBlend: 1
-    - _EnableExternalAlpha: 0
-    - _SourceBlend: 1
-    m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Flip: {r: 1, g: 1, b: 1, a: 1}
-    - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
-  m_BuildTextureStacks: []
 --- !u!1001 &493475907
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16742,6 +16767,7 @@ GameObject:
   - component: {fileID: 1163573531}
   - component: {fileID: 1163573530}
   - component: {fileID: 1163573529}
+  - component: {fileID: 1163573534}
   m_Layer: 6
   m_Name: Walls
   m_TagString: Untagged
@@ -17807,6 +17833,30 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!114 &1163573534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1163573527}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7b475617486142ea9ed9a75758dda1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  edgeMaterial: {fileID: 2100000, guid: e6f4d38273b934f49ac67439e4160a9f, type: 2}
+  shadowMaterial: {fileID: 2100000, guid: 14614e42bd7464defb01713ed2064e81, type: 2}
+  rimColor: {r: 0.9019608, g: 0.9254902, b: 1, a: 0.5}
+  shadowColor: {r: 0.01, g: 0.015, b: 0.05, a: 0.5}
+  rimThickness: 0.16
+  washDepth: 1.5
+  washStrength: 0.34
+  shadowDepth: 1.8
+  edgeLayer: Platforms
+  edgeOrder: 2
+  shadowLayer: DecorBack
+  shadowOrder: 20
 --- !u!1001 &1186423269
 PrefabInstance:
   m_ObjectHideFlags: 0
