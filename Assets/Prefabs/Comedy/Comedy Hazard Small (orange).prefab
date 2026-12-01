@@ -77,8 +77,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1879560409
-  m_SortingLayer: 2
+  m_SortingLayerID: 1290447203
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 28a390ba9e3c2b04b8eee1c19c978121, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -188,9 +188,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   coreLight: {fileID: 3459563926232260534}
   sparks: {fileID: 2215986735313890518}
-  minIntensity: 0.2
-  maxIntensity: 0.6
-  flickerInterval: 0.1
+  minIntensity: 0.24
+  maxIntensity: 0.3
+  flickerInterval: 0.14
   sparkInterval: 0
   minSparkInterval: 5
   maxSparkInterval: 10
@@ -4991,7 +4991,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 2029934921
-  m_SortingLayer: 5
+  m_SortingLayer: 8
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -9821,7 +9821,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 2029934921
-  m_SortingLayer: 5
+  m_SortingLayer: 8
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -9907,7 +9907,7 @@ MonoBehaviour:
   m_Intensity: 0.4
   m_LightVolumeIntensity: 1
   m_LightVolumeIntensityEnabled: 0
-  m_ApplyToSortingLayers: 0000000081c446cbd9d0077081b48f68
+  m_ApplyToSortingLayers: 63a9ea4c81b48f68
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -9989,7 +9989,7 @@ MonoBehaviour:
   m_Intensity: 0.26
   m_LightVolumeIntensity: 1
   m_LightVolumeIntensityEnabled: 0
-  m_ApplyToSortingLayers: 0000000081c446cbd9d0077081b48f68
+  m_ApplyToSortingLayers: 81c446cb8512159063a9ea4c81b48f68
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
