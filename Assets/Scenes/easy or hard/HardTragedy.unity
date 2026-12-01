@@ -4100,49 +4100,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1233239485976719544, guid: ddf93ce393bbef245bf4abf588ae0fb8, type: 3}
   m_PrefabInstance: {fileID: 499710932}
   m_PrefabAsset: {fileID: 0}
---- !u!21 &521416189
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Custom/2D_Sprite_Shader
-  m_Shader: {fileID: 4800000, guid: 9c8c68ac275084a468cdcd23360fb6cb, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _AlphaTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - PixelSnap: 0
-    - _BlendOp: 0
-    - _DestinationBlend: 1
-    - _EnableExternalAlpha: 0
-    - _SourceBlend: 1
-    m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Flip: {r: 1, g: 1, b: 1, a: 1}
-    - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
-  m_BuildTextureStacks: []
 --- !u!1001 &522844737
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15329,12 +15286,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   edgeMaterial: {fileID: 2100000, guid: e6f4d38273b934f49ac67439e4160a9f, type: 2}
   shadowMaterial: {fileID: 2100000, guid: 14614e42bd7464defb01713ed2064e81, type: 2}
-  rimColor: {r: 0.9019608, g: 0.9254902, b: 1, a: 0.72}
-  shadowColor: {r: 0.01, g: 0.015, b: 0.05, a: 0.5}
-  rimThickness: 0.16
-  washDepth: 1.5
-  washStrength: 0.34
-  shadowDepth: 1.8
+  rimColor: {r: 0.8862745, g: 0.91764706, b: 1, a: 0.78}
+  shadowColor: {r: 0.011764706, g: 0.019607844, b: 0.101960786, a: 0.62}
+  rimThickness: 0.17
+  washDepth: 2.6
+  washStrength: 0.4
+  shadowDepth: 3.4
+  ignoreSprites:
+  - black_tile
+  undersideShade: 0.62
+  undersideDepth: 2.3
+  interiorShade: 0.72
+  sideShade: 0.42
+  keyFrom: -1
   edgeLayer: Platforms
   edgeOrder: 2
   shadowLayer: DecorBack
@@ -22878,6 +22842,49 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!21 &1640324495
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Custom/2D_Sprite_Shader
+  m_Shader: {fileID: 4800000, guid: 9c8c68ac275084a468cdcd23360fb6cb, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _AlphaTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - PixelSnap: 0
+    - _BlendOp: 0
+    - _DestinationBlend: 1
+    - _EnableExternalAlpha: 0
+    - _SourceBlend: 1
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Flip: {r: 1, g: 1, b: 1, a: 1}
+    - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
 --- !u!1001 &1647247790
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24096,12 +24103,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   edgeMaterial: {fileID: 2100000, guid: e6f4d38273b934f49ac67439e4160a9f, type: 2}
   shadowMaterial: {fileID: 2100000, guid: 14614e42bd7464defb01713ed2064e81, type: 2}
-  rimColor: {r: 0.9019608, g: 0.9254902, b: 1, a: 0.5}
-  shadowColor: {r: 0.01, g: 0.015, b: 0.05, a: 0.5}
-  rimThickness: 0.16
-  washDepth: 1.5
-  washStrength: 0.34
-  shadowDepth: 1.8
+  rimColor: {r: 0.8862745, g: 0.91764706, b: 1, a: 0.5}
+  shadowColor: {r: 0.011764706, g: 0.019607844, b: 0.101960786, a: 0.62}
+  rimThickness: 0.17
+  washDepth: 2.6
+  washStrength: 0.3
+  shadowDepth: 3.4
+  ignoreSprites:
+  - black_tile
+  undersideShade: 0
+  undersideDepth: 2.3
+  interiorShade: 0
+  sideShade: 0
+  keyFrom: -1
   edgeLayer: Platforms
   edgeOrder: 2
   shadowLayer: DecorBack

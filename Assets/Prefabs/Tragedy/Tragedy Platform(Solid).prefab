@@ -170,6 +170,13 @@ MonoBehaviour:
   washDepth: 0.8
   washStrength: 0.3
   shadowDepth: 1.2
+  ignoreSprites:
+  - black_tile
+  undersideShade: 0
+  undersideDepth: 1.8
+  interiorShade: 0
+  sideShade: 0
+  keyFrom: 0
   edgeLayer: Platforms
   edgeOrder: 2
   shadowLayer: DecorBack

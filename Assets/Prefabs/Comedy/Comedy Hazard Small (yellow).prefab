@@ -4880,7 +4880,7 @@ MonoBehaviour:
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.527
   m_Color: {r: 0.972549, g: 0.8784314, b: 0.61960787, a: 1}
-  m_Intensity: 0.26
+  m_Intensity: 0.46
   m_LightVolumeIntensity: 1
   m_LightVolumeIntensityEnabled: 0
   m_ApplyToSortingLayers: 81c446cb8512159063a9ea4c81b48f68
@@ -5073,7 +5073,7 @@ SpriteRenderer:
   m_SortingLayer: 2
   m_SortingOrder: 30
   m_Sprite: {fileID: 21300000, guid: 07d2b8d6a4ef24c77ae926c46d94b790, type: 3}
-  m_Color: {r: 1, g: 0.74509805, b: 0.4392157, a: 0.16}
+  m_Color: {r: 1, g: 0.74509805, b: 0.4392157, a: 0.34}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

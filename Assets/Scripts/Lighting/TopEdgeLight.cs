@@ -18,6 +18,15 @@ public class TopEdgeLight : MonoBehaviour
     [SerializeField] private float washDepth = 1.1f;
     [SerializeField, Range(0f, 1f)] private float washStrength = 0.28f;
     [SerializeField] private float shadowDepth = 1.6f;
+    [Tooltip("Filler tiles that should stay invisible against the dark")]
+    [SerializeField] private string[] ignoreSprites = { "black_tile" };
+    [Header("Form shading (tilemaps only)")]
+    [SerializeField, Range(0f, 1f)] private float undersideShade = 0f;
+    [SerializeField] private float undersideDepth = 1.8f;
+    [SerializeField, Range(0f, 1f)] private float interiorShade = 0f;
+    [SerializeField, Range(0f, 1f)] private float sideShade = 0f;
+    [Tooltip("-1 key light from the left, 1 from the right, 0 from both")]
+    [SerializeField, Range(-1, 1)] private int keyFrom = 0;
     [Header("Sorting")]
     [SerializeField] private string edgeLayer = "Platforms";
     [SerializeField] private int edgeOrder = 2;
@@ -56,9 +65,15 @@ public class TopEdgeLight : MonoBehaviour
             Color wash = rimColor; wash.a *= washStrength;
             if (washDepth > 0f) Strip(t.x, t.y, t.z - rimThickness * 0.5f, t.z - washDepth, wash, none, taper);
         }
+        var tiles = GetComponent<Tilemap>();
+        if (tiles != null) SideRims(tiles);
         Emit("TopEdge (generated)", edgeMaterial, edgeLayer, edgeOrder);
 
-        if (shadowMaterial == null || shadowDepth <= 0f) return;
+        if (shadowMaterial == null) return;
+        if (tiles != null) FormShade(tiles);
+        Emit("FormShade (generated)", shadowMaterial, edgeLayer, edgeOrder - 1);
+
+        if (shadowDepth <= 0f) return;
         foreach (Vector3 b in bottoms)
         {
             Color none = shadowColor; none.a = 0f;
@@ -85,7 +100,7 @@ public class TopEdgeLight : MonoBehaviour
         bottoms.Add(new Vector3(x0, x1, Mathf.Min(a.y, d.y)));
     }
 
-    private static void CollectTiles(Tilemap map, List<Vector3> tops, List<Vector3> bottoms)
+    private void CollectTiles(Tilemap map, List<Vector3> tops, List<Vector3> bottoms)
     {
         BoundsInt r = map.cellBounds;
         for (int y = r.yMin; y < r.yMax; y++)
@@ -96,14 +111,14 @@ public class TopEdgeLight : MonoBehaviour
     }
 
     // Merge neighbouring exposed cells at the same height into one horizontal run
-    private static void Run(Tilemap map, BoundsInt r, int y, int side, List<Vector3> into)
+    private void Run(Tilemap map, BoundsInt r, int y, int side, List<Vector3> into)
     {
         bool running = false;
         float x0 = 0f, x1 = 0f, height = 0f;
         for (int x = r.xMin; x <= r.xMax; x++)
         {
             var cell = new Vector3Int(x, y, 0);
-            bool open = x < r.xMax && map.HasTile(cell) && !map.HasTile(new Vector3Int(x, y + side, 0));
+            bool open = x < r.xMax && Lit(map, cell) && !map.HasTile(new Vector3Int(x, y + side, 0));
             float a = 0f, b = 0f, h = 0f;
             if (open) Surface(map, cell, side, out a, out b, out h);
             bool joins = open && running && Mathf.Abs(h - height) < 0.02f;
@@ -112,6 +127,84 @@ public class TopEdgeLight : MonoBehaviour
             if (!running) { x0 = a; height = h; running = true; }
             x1 = b;
         }
+    }
+
+    private bool Lit(Tilemap map, Vector3Int cell)
+    {
+        Sprite s = map.GetSprite(cell);
+        return s != null && System.Array.IndexOf(ignoreSprites, s.name) < 0;
+    }
+
+    // Full-cell blocks only; planks and other thin pieces are left alone
+    private bool Block(Tilemap map, int x, int y)
+    {
+        var cell = new Vector3Int(x, y, 0);
+        Sprite s = map.GetSprite(cell);
+        return s != null && Lit(map, cell) && Mathf.Abs(s.bounds.center.y) < 0.1f && s.bounds.size.y > 0.9f;
+    }
+
+    // Thin light on the vertical faces that point at the key light
+    private void SideRims(Tilemap map)
+    {
+        if (sideShade <= 0f) return;
+        Color rim = rimColor, none = rimColor; rim.a *= 0.3f; none.a = 0f;
+        BoundsInt r = map.cellBounds;
+        for (int y = r.yMin; y < r.yMax; y++)
+        for (int x = r.xMin; x < r.xMax; x++)
+        {
+            if (!Block(map, x, y)) continue;
+            Vector3 a = map.CellToWorld(new Vector3Int(x, y, 0)), b = map.CellToWorld(new Vector3Int(x + 1, y + 1, 0));
+            if (keyFrom <= 0 && !Block(map, x - 1, y)) Quad(a.x, a.x + 0.5f, b.y, a.y, rim, none, none, rim);
+            if (keyFrom >= 0 && !Block(map, x + 1, y)) Quad(b.x - 0.5f, b.x, b.y, a.y, none, rim, rim, none);
+        }
+    }
+
+    // Darkens undersides, faces turned from the key light, and the inside of large masses
+    private void FormShade(Tilemap map)
+    {
+        if (undersideShade <= 0f && interiorShade <= 0f && sideShade <= 0f) return;
+        BoundsInt r = map.cellBounds;
+        int w = r.size.x, h = r.size.y;
+        var depth = new int[w + 2, h + 2];
+        for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) depth[x + 1, y + 1] = Block(map, r.xMin + x, r.yMin + y) ? 9 : 0;
+        for (int pass = 0; pass < 4; pass++)
+            for (int y = 1; y <= h; y++) for (int x = 1; x <= w; x++)
+            {
+                if (depth[x, y] == 0) continue;
+                int m = 9;
+                for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) m = Mathf.Min(m, depth[x + i, y + j]);
+                depth[x, y] = Mathf.Min(depth[x, y], m + 1);
+            }
+
+        Color none = shadowColor; none.a = 0f;
+        for (int y = 1; y <= h; y++) for (int x = 1; x <= w; x++)
+        {
+            if (depth[x, y] == 0) continue;
+            int cx = r.xMin + x - 1, cy = r.yMin + y - 1;
+            Vector3 a = map.CellToWorld(new Vector3Int(cx, cy, 0)), b = map.CellToWorld(new Vector3Int(cx + 1, cy + 1, 0));
+            if (interiorShade > 0f)
+                Quad(a.x, b.x, b.y, a.y, Corner(depth, x - 1, y), Corner(depth, x, y), Corner(depth, x, y - 1), Corner(depth, x - 1, y - 1));
+            if (undersideShade > 0f && depth[x, y - 1] == 0)
+            {
+                Color dark = shadowColor; dark.a = undersideShade;
+                Quad(a.x, b.x, a.y + undersideDepth, a.y, none, none, dark, dark);
+            }
+            if (sideShade > 0f && keyFrom != 0)
+            {
+                Color dark = shadowColor; dark.a = sideShade;
+                if (keyFrom < 0 && depth[x + 1, y] == 0) Quad(b.x - 2.2f, b.x, b.y, a.y, none, dark, dark, none);
+                if (keyFrom > 0 && depth[x - 1, y] == 0) Quad(a.x, a.x + 2.2f, b.y, a.y, dark, none, none, dark);
+            }
+        }
+    }
+
+    // Shade at the corner shared by cells (x,y), (x+1,y), (x,y+1), (x+1,y+1)
+    private Color Corner(int[,] depth, int x, int y)
+    {
+        int m = Mathf.Min(Mathf.Min(depth[x, y], depth[x + 1, y]), Mathf.Min(depth[x, y + 1], depth[x + 1, y + 1]));
+        Color c = shadowColor;
+        c.a = interiorShade * Mathf.Clamp01(m / 2.5f);
+        return c;
     }
 
     // Tile outlines are generated by Unity and not exposed on the sprite, so measure the real collider
