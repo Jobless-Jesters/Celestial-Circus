@@ -97,6 +97,7 @@ public class BalloonAnimal : MonoBehaviour
         spotlight1.gameObject.SetActive(false);
         spotlight2.gameObject.SetActive(false);
     }
+    
     /* private IEnumerator playLevelEndAnimation()
     {
         yield return new WaitForSecondsRealtime(0.41f);
