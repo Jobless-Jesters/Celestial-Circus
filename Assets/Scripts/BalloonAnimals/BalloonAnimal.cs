@@ -65,7 +65,6 @@ public class BalloonAnimal : MonoBehaviour
             // Wait for balloon pop animation to finish before ending the level
             animator.SetTrigger("pop");
             AudioController.Instance.PlayLevelSelectSFX();
-            //StartCoroutine(playLevelEndAnimation());
         }
     }
 
@@ -97,14 +96,6 @@ public class BalloonAnimal : MonoBehaviour
         spotlight1.gameObject.SetActive(false);
         spotlight2.gameObject.SetActive(false);
     }
-    
-    /* private IEnumerator playLevelEndAnimation()
-    {
-        yield return new WaitForSecondsRealtime(0.41f);
-
-        // Invoke the level cutscene
-        onClick.Invoke();
-    } */
 
 
 }
