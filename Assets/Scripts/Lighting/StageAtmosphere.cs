@@ -21,13 +21,13 @@ public class StageAtmosphere : MonoBehaviour
     {
         restAngles = new Vector3[beams.Length];
         for (int i = 0; i < beams.Length; i++) restAngles[i] = beams[i].pivot.localEulerAngles;
-        CaptureSync();
+        FollowCamera();
         if (dust != null) { dust.Clear(); dust.Simulate(dust.main.duration, true, true); dust.Play(); }
     }
 
     private void LateUpdate()
     {
-        CaptureSync();
+        FollowCamera();
         for (int i = 0; i < beams.Length; i++)
         {
             float a = Mathf.Sin(Time.time * Mathf.PI * 2f / beams[i].period + i * 1.7f) * beams[i].swayDegrees;
@@ -35,7 +35,7 @@ public class StageAtmosphere : MonoBehaviour
         }
     }
 
-    private void CaptureSync()
+    private void FollowCamera()
     {
         if (cam == null) cam = Camera.main;
         if (cam == null) return;
