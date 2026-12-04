@@ -104,17 +104,17 @@ public class CameraManager : MonoBehaviour
 
 
     // Methods related to camera trigger panning
-    public void PanCameraOnContact(float panDistance, float panTime, float zoomTime, PanDirection panDirection, bool panToStartingPos)
+    public void PanCameraOnContact(float panDistance, float panTime, float zoomTime, PanDirection panDirection, float zoom, bool panToStartingPos)
     {
         if (panCameraCoroutine != null)
         {
             StopCoroutine(panCameraCoroutine);
         }
 
-        panCameraCoroutine = StartCoroutine(CameraPanCoroutine(panDistance, panTime, zoomTime, panDirection, panToStartingPos));
+        panCameraCoroutine = StartCoroutine(CameraPanCoroutine(panDistance, panTime, zoomTime, panDirection, zoom, panToStartingPos));
     }
 
-    private IEnumerator CameraPanCoroutine(float panDistance, float panTime, float zoomTime, PanDirection panDirection, bool panToStartingPos)
+    private IEnumerator CameraPanCoroutine(float panDistance, float panTime, float zoomTime, PanDirection panDirection, float zoom, bool panToStartingPos)
     {
         // init start and end points
         Vector2 endPos = Vector2.zero;
@@ -147,7 +147,7 @@ public class CameraManager : MonoBehaviour
 
             // Always start on the current camera size to avoid jarring switches between sizes
             startLensOrthoSize = currentCamera.m_Lens.OrthographicSize;
-            endLensOrthoSize = zoomLensOrthoSize;
+            endLensOrthoSize = zoom;
         }
         else // pan/zoom back to original position
         {

@@ -108,6 +108,7 @@ namespace Narrative
                 if (isEndOfText())
                 {
                     advanceArrow.SetVisible(true);
+                    
                     // trying to auto trigger dialogue
                     // only when in endMenu
                     // and during clown speaking
@@ -130,7 +131,11 @@ namespace Narrative
             yield return new WaitForSecondsRealtime(0.8f);
 
             Debug.Log("AutoPlay Coroutine ended");
-            AdvanceLine(); // advance line
+            if(nameLabel.text == "Clown" && textLabel.text != "…"
+                    && GameController.Instance.getIsPaused() == false)
+                    {
+                        AdvanceLine(); // advance line
+                    }
         }
 
         /// <summary>

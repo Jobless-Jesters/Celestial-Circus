@@ -22,13 +22,15 @@ public class CameraControlTrigger : MonoBehaviour
     [SerializeField] public float panDistance = 3f;
     [SerializeField] public float panTime = 0.35f;
     [SerializeField] public float zoomTime = 2f;
+    [SerializeField] private float zoomLensOrthoSize = 30f;
+    [SerializeField] private float ogLensOrthoSize = 15.76f;
 
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
         {
-            CameraManager.Instance.PanCameraOnContact(panDistance, panTime, zoomTime, panDirection, false);
+            CameraManager.Instance.PanCameraOnContact(panDistance, panTime, zoomTime, panDirection, zoomLensOrthoSize, false);
         }
     }
 
@@ -36,7 +38,7 @@ public class CameraControlTrigger : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            CameraManager.Instance.PanCameraOnContact(panDistance, panTime, zoomTime, panDirection, true);
+            CameraManager.Instance.PanCameraOnContact(panDistance, panTime, zoomTime, panDirection, ogLensOrthoSize, true);
         }
     }
 }
