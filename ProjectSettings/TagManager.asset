@@ -46,14 +46,23 @@ TagManager:
   - name: BG
     uniqueID: 3410412673
     locked: 0
+  - name: DecorBack
+    uniqueID: 2417300101
+    locked: 0
   - name: Platforms
     uniqueID: 1879560409
+    locked: 0
+  - name: Hazards
+    uniqueID: 1290447203
     locked: 0
   - name: Player
     uniqueID: 1754248321
     locked: 0
   - name: Balloon
     uniqueID: 75709691
+    locked: 0
+  - name: DecorFront
+    uniqueID: 3307715309
     locked: 0
   - name: FX
     uniqueID: 2029934921

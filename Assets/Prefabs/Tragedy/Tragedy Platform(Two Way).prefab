@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 37121471669801134}
   - component: {fileID: 1681989821055688036}
   - component: {fileID: 4056307262427790385}
+  - component: {fileID: 757187670229355710}
   m_Layer: 3
   m_Name: Tragedy Platform(Two Way)
   m_TagString: Untagged
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1879560409
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 863f542807c5abf46a4bec8e49b1d669, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -171,6 +172,37 @@ MonoBehaviour:
   dropSpeed: 2
   reenableMargin: 0.11
   barMaterial: 1
+--- !u!114 &757187670229355710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1456727419835882383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7b475617486142ea9ed9a75758dda1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  edgeMaterial: {fileID: 2100000, guid: e6f4d38273b934f49ac67439e4160a9f, type: 2}
+  shadowMaterial: {fileID: 2100000, guid: 14614e42bd7464defb01713ed2064e81, type: 2}
+  rimColor: {r: 0.9019608, g: 0.9254902, b: 1, a: 0.8}
+  shadowColor: {r: 0.01, g: 0.015, b: 0.05, a: 0.5}
+  rimThickness: 0.1
+  washDepth: 0
+  washStrength: 0.3
+  shadowDepth: 0
+  ignoreSprites:
+  - black_tile
+  undersideShade: 0
+  undersideDepth: 1.8
+  interiorShade: 0
+  sideShade: 0
+  keyFrom: 0
+  edgeLayer: Platforms
+  edgeOrder: 2
+  shadowLayer: DecorBack
+  shadowOrder: 20
 --- !u!1 &2146847905960894262
 GameObject:
   m_ObjectHideFlags: 0
@@ -242,7 +274,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1879560409
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 0.7169812, g: 0.11047808, b: 0.11047808, a: 1}
@@ -302,12 +334,12 @@ MonoBehaviour:
   m_ComponentVersion: 1
   m_LightType: 3
   m_BlendStyleIndex: 0
-  m_FalloffIntensity: 0.48
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 2.27
+  m_FalloffIntensity: 0.6
+  m_Color: {r: 0.8235294, g: 0.9019608, b: 1, a: 1}
+  m_Intensity: 0.75
   m_LightVolumeIntensity: 1
   m_LightVolumeIntensityEnabled: 0
-  m_ApplyToSortingLayers: 0000000081c446cb
+  m_ApplyToSortingLayers: 0000000081c446cb85121590d9d00770
   m_LightCookieSprite: {fileID: -4213749863943400639, guid: 28243d464c6267a47985abe0f4afd092, type: 3}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -502,7 +534,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1879560409
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 0.7169812, g: 0.11047808, b: 0.11047808, a: 1}
