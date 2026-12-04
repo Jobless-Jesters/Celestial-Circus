@@ -19,6 +19,8 @@ public class BalloonAnimal : MonoBehaviour
 
     public String mask; // Which mask this balloon animal belongs to. LOWERCASE NAMES
     public UnityEvent onClick;
+    public UnityEvent onAnimationStart;
+
     private bool playerInRange;
     private bool isBalloonPopped = false;
 
@@ -64,6 +66,7 @@ public class BalloonAnimal : MonoBehaviour
 
             // Wait for balloon pop animation to finish before ending the level
             animator.SetTrigger("pop");
+            onAnimationStart.Invoke();
             AudioController.Instance.PlayLevelSelectSFX();
         }
     }
