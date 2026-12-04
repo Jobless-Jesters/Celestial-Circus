@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5726776360739685011}
   - component: {fileID: 5908416915976581502}
   - component: {fileID: 472128655874876954}
+  - component: {fileID: 637681872870873928}
   m_Layer: 3
   m_Name: Comdey Crate Platform
   m_TagString: Untagged
@@ -79,7 +80,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1879560409
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 112b3124a7358454a878ba16558f3448, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -171,6 +172,7 @@ MonoBehaviour:
   inputBufferTime: 0.15
   dropSpeed: 2
   reenableMargin: 0.11
+  barMaterial: 1
 --- !u!222 &472128655874876954
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -179,3 +181,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5594449920136830081}
   m_CullTransparentMesh: 1
+--- !u!114 &637681872870873928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5594449920136830081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7b475617486142ea9ed9a75758dda1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  edgeMaterial: {fileID: 2100000, guid: e6f4d38273b934f49ac67439e4160a9f, type: 2}
+  shadowMaterial: {fileID: 2100000, guid: 14614e42bd7464defb01713ed2064e81, type: 2}
+  rimColor: {r: 0.9019608, g: 0.9254902, b: 1, a: 0.6}
+  shadowColor: {r: 0.01, g: 0.015, b: 0.05, a: 0.5}
+  rimThickness: 0.14
+  washDepth: 0.9
+  washStrength: 0.3
+  shadowDepth: 1.2
+  ignoreSprites:
+  - black_tile
+  undersideShade: 0
+  undersideDepth: 1.8
+  interiorShade: 0
+  sideShade: 0
+  keyFrom: 0
+  edgeLayer: Platforms
+  edgeOrder: 2
+  shadowLayer: DecorBack
+  shadowOrder: 20
