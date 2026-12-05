@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5766319354549640614}
   - component: {fileID: 2671886044297326450}
   - component: {fileID: 1774971696813287159}
+  - component: {fileID: 8067360586837789678}
   m_Layer: 3
   m_Name: Tragedy Platform(Solid)
   m_TagString: Untagged
@@ -75,7 +76,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1879560409
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 6358234899908343019, guid: 997fa8a01d0a0a04cb00b9fdbcebd800, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -149,6 +150,37 @@ MonoBehaviour:
   bounceDecay: 10
   bounceCooldown: 1
   drumMaterial: 1
+--- !u!114 &8067360586837789678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 562340811963290676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7b475617486142ea9ed9a75758dda1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  edgeMaterial: {fileID: 2100000, guid: e6f4d38273b934f49ac67439e4160a9f, type: 2}
+  shadowMaterial: {fileID: 2100000, guid: 14614e42bd7464defb01713ed2064e81, type: 2}
+  rimColor: {r: 0.9019608, g: 0.9254902, b: 1, a: 0.8}
+  shadowColor: {r: 0.01, g: 0.015, b: 0.05, a: 0.5}
+  rimThickness: 0.14
+  washDepth: 0.8
+  washStrength: 0.3
+  shadowDepth: 1.2
+  ignoreSprites:
+  - black_tile
+  undersideShade: 0
+  undersideDepth: 1.8
+  interiorShade: 0
+  sideShade: 0
+  keyFrom: 0
+  edgeLayer: Platforms
+  edgeOrder: 2
+  shadowLayer: DecorBack
+  shadowOrder: 20
 --- !u!1 &3426407010538806769
 GameObject:
   m_ObjectHideFlags: 0
@@ -241,8 +273,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bouncePower: 45
   bounceDecay: 10
-  drumMaterial: 1
   bounceCooldown: 1
+  drumMaterial: 1
 --- !u!1 &3431585404386438611
 GameObject:
   m_ObjectHideFlags: 0
@@ -290,12 +322,12 @@ MonoBehaviour:
   m_ComponentVersion: 1
   m_LightType: 3
   m_BlendStyleIndex: 0
-  m_FalloffIntensity: 0.492
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 2.27
+  m_FalloffIntensity: 0.6
+  m_Color: {r: 0.8235294, g: 0.9019608, b: 1, a: 1}
+  m_Intensity: 0.42
   m_LightVolumeIntensity: 1
   m_LightVolumeIntensityEnabled: 0
-  m_ApplyToSortingLayers: 0000000081c446cb
+  m_ApplyToSortingLayers: 0000000081c446cb85121590d9d00770
   m_LightCookieSprite: {fileID: -4213749863943400639, guid: 28243d464c6267a47985abe0f4afd092, type: 3}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
