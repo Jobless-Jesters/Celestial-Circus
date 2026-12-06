@@ -71,10 +71,10 @@ public class TutorialHints : MonoBehaviour
     {
         hint.shown = true;
         if (current != null) StopCoroutine(current);
-        current = StartCoroutine(Play(hint.sprite, hint.hintShowTime));
+        current = StartCoroutine(Play(hint.sprite, hint.hintShowTime, hint.displayPoint));
     }
 
-    private IEnumerator Play(Sprite sprite, float hintShowTime)
+    private IEnumerator Play(Sprite sprite, float hintShowTime, Vector2 displayPoint)
     {
         // Quickly fade out the previous hint if one is still visible
         float startAlpha = hintImage.color.a;
@@ -85,6 +85,7 @@ public class TutorialHints : MonoBehaviour
         }
 
         hintImage.sprite = sprite;
+        restPosition = displayPoint; 
         float elapsed = 0f;
         float total = fadeTime + hintShowTime + fadeTime;
         while (elapsed < total)
