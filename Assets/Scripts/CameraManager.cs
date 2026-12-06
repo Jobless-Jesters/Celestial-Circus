@@ -35,8 +35,11 @@ public class CameraManager : MonoBehaviour
     [SerializeField] float lerpCamLevelTime = 0.25f;
     // How fast the camera is moving during the smooth damp. Initialized to zero during swaps
     private Vector3 cameraLevelVelocity;
+    private Vector3 trackedOffsetVelocity;
+    private bool restoringTrackedObjectOffset;
     // Needed to smoothly map camera changes
-    [SerializeField] private float fallingViewOffset = 7.67f;
+    [SerializeField] private Vector3 ogOffset = new Vector3(0, 7.67f, 0);
+    [SerializeField] private Vector3 worldOffset;
 
     void Awake()
     {
@@ -64,6 +67,14 @@ public class CameraManager : MonoBehaviour
 
         // Either go to the next platform or smooth onto the player, depending on the cameraTargetPos
         cameraLevelTransform.position = Vector3.SmoothDamp(cameraLevelTransform.position, cameraTargetPos, ref cameraLevelVelocity, lerpCamLevelTime);
+
+        if (restoringTrackedObjectOffset)
+        {
+            framingTransposer.m_TrackedObjectOffset = Vector3.SmoothDamp(
+                framingTransposer.m_TrackedObjectOffset, ogOffset, ref trackedOffsetVelocity, lerpCamLevelTime);
+            restoringTrackedObjectOffset = (framingTransposer.m_TrackedObjectOffset - ogOffset).sqrMagnitude > 0.0001f;
+            if (!restoringTrackedObjectOffset) framingTransposer.m_TrackedObjectOffset = ogOffset;
+        }
     }
 
 
@@ -80,6 +91,9 @@ public class CameraManager : MonoBehaviour
         // Swap only once
         if (currentCamera.Follow == cameraLevelTransform)
         {
+            restoringTrackedObjectOffset = false;
+            trackedOffsetVelocity = Vector3.zero;
+            calculatePlayerCameraOffset(transform);
             playerFollowTarget = transform;  // set the transform we'll be tracking
             cameraTargetPos = transform.position;  // set our goal target position
         }
@@ -91,15 +105,32 @@ public class CameraManager : MonoBehaviour
         // Swap only once
         if (playerFollowTarget != null || currentCamera.Follow != cameraLevelTransform)
         {
+            calculatePlayerCameraOffset(cameraLevelTransform);
             playerFollowTarget = null;  // unlink the player
             cameraLevelVelocity = Vector3.zero;
-            currentCamera.Follow = cameraLevelTransform;
+            trackedOffsetVelocity = Vector3.zero;
+            restoringTrackedObjectOffset = true;
         }
+    }
+
+    private void calculatePlayerCameraOffset(Transform target)
+    {
+        Vector3 currentTrackedPoint = framingTransposer.FollowTargetPosition
+            + framingTransposer.FollowTargetRotation * framingTransposer.m_TrackedObjectOffset;
+
+        worldOffset = Quaternion.Inverse(target.rotation) * (currentTrackedPoint - target.position);
+        framingTransposer.m_TrackedObjectOffset = worldOffset;
+        currentCamera.Follow = target;
     }
 
     public float getCameraLevelPosY()
     {
         return cameraLevelTransform.position.y;
+    }
+
+    public float getGroundLockDistance()
+    {
+        return Mathf.Abs(ogOffset.y);
     }
 
 

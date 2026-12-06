@@ -14,6 +14,7 @@ public class Movement : MonoBehaviour
     [SerializeField] protected bool isFacingRight = true;
     protected float _horizontalInput = 0; // 0 is idle, -1 is left, 1 is right
     private bool jumpPressed;
+    private bool groundCameraLocked;
 
     // Set by a tightrope while the player is bouncing on it. Called when Jump is pressed;
     // returns true if the rope used the press, in which case no normal jump happens.
@@ -144,10 +145,31 @@ public class Movement : MonoBehaviour
             jumpPressed = true;
         }
 
-        // If falling below level or gliding, lock onto player
-        if ((transform.position.y < CameraManager.Instance.getCameraLevelPosY() && currentState == STATE.Falling) || IsGliding())
+        bool gliding = IsGliding();
+        bool fallingBelowCameraLevel = currentState == STATE.Falling
+            && _playerBody.velocity.y < 0f
+            && transform.position.y < CameraManager.Instance.getCameraLevelPosY();
+
+        if (currentState == STATE.Grounded || (!gliding && !fallingBelowCameraLevel))
+            groundCameraLocked = false;
+
+        if (!groundCameraLocked && (gliding || fallingBelowCameraLevel))
         {
-            CameraManager.Instance.setFollowPlayer(transform, false);
+            CameraManager camera = CameraManager.Instance;
+            Vector2 rayOffset = new Vector2(groundCheckOffset.x * Mathf.Sign(transform.localScale.x), groundCheckOffset.y);
+            Vector2 rayOrigin = (Vector2)groundCheckPos.position + rayOffset;
+            RaycastHit2D groundHit = Physics2D.Raycast(rayOrigin, Vector2.down, camera.getGroundLockDistance(), groundLayer);
+
+            if (groundHit.collider != null)
+            {
+                Vector3 landingPosition = transform.position;
+                landingPosition.y = groundHit.point.y + (transform.position.y - rayOrigin.y);
+                camera.changeCameraLevel(landingPosition);
+                camera.setFollowCameraLevel();
+                groundCameraLocked = true;
+            }
+            else
+                camera.setFollowPlayer(transform, false);
         }
 
         if (GameController.Instance.getPlayerIsAlive() == false)
