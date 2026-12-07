@@ -14,7 +14,6 @@ public class Movement : MonoBehaviour
     [SerializeField] protected bool isFacingRight = true;
     protected float _horizontalInput = 0; // 0 is idle, -1 is left, 1 is right
     private bool jumpPressed;
-    private bool groundCameraLocked;
 
     // Set by a tightrope while the player is bouncing on it. Called when Jump is pressed;
     // returns true if the rope used the press, in which case no normal jump happens.
@@ -32,6 +31,8 @@ public class Movement : MonoBehaviour
     [SerializeField] protected float maxFallSpeed = 18f;
     [SerializeField] protected float maxSpeed = 12f;
     [SerializeField] protected float mass = 1;
+    [SerializeField] private float fallSpeedYDampingChangeThreshold;
+
 
     [Header("Glide Settings")]
     [SerializeField] protected float glideGravity = 2f;
@@ -115,6 +116,8 @@ public class Movement : MonoBehaviour
         _playerCollider = GetComponent<BoxCollider2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
 
+        fallSpeedYDampingChangeThreshold = CameraManager.Instance.fallSpeedYDampingChangeThreshold;
+
         Vector3 checkpoint = GameController.Instance.getLastCheckpointPosition();
         if (checkpoint != Vector3.zero)
         {
@@ -145,31 +148,19 @@ public class Movement : MonoBehaviour
             jumpPressed = true;
         }
 
-        bool gliding = IsGliding();
-        bool fallingBelowCameraLevel = currentState == STATE.Falling
-            && _playerBody.velocity.y < 0f
-            && transform.position.y < CameraManager.Instance.getCameraLevelPosY();
-
-        if (currentState == STATE.Grounded || (!gliding && !fallingBelowCameraLevel))
-            groundCameraLocked = false;
-
-        if (!groundCameraLocked && (gliding || fallingBelowCameraLevel))
+        // Adjust camara lerping based on fall speed. Very tight to player when falling, loose when rising
+        if (_playerBody.velocity.y < fallSpeedYDampingChangeThreshold
+            && !CameraManager.Instance.isLerpingYDamping
+            && !CameraManager.Instance.lerpedFromPlayerFalling)  // Falling
         {
-            CameraManager camera = CameraManager.Instance;
-            Vector2 rayOffset = new Vector2(groundCheckOffset.x * Mathf.Sign(transform.localScale.x), groundCheckOffset.y);
-            Vector2 rayOrigin = (Vector2)groundCheckPos.position + rayOffset;
-            RaycastHit2D groundHit = Physics2D.Raycast(rayOrigin, Vector2.down, camera.getGroundLockDistance(), groundLayer);
+            CameraManager.Instance.LerpYDamping(true);
+        }
+        if (_playerBody.velocity.y >= 0f
+            && CameraManager.Instance.lerpedFromPlayerFalling)  // Standing still/moving up
+        {
+            CameraManager.Instance.lerpedFromPlayerFalling = false;
+            CameraManager.Instance.LerpYDamping(false);
 
-            if (groundHit.collider != null)
-            {
-                Vector3 landingPosition = transform.position;
-                landingPosition.y = groundHit.point.y + (transform.position.y - rayOrigin.y);
-                camera.changeCameraLevel(landingPosition);
-                camera.setFollowCameraLevel();
-                groundCameraLocked = true;
-            }
-            else
-                camera.setFollowPlayer(transform, false);
         }
 
         if (GameController.Instance.getPlayerIsAlive() == false)
@@ -347,17 +338,16 @@ public class Movement : MonoBehaviour
 
         if (jumpBufferCounter > 0f)
         {
-            bool canRegularJump = currentState == STATE.Grounded || coyoteTimeCounter > 0f;
+            bool canRegularJump = currentState == STATE.Grounded || coyoteTimeCounter >= 0f;
 
-            // Wall jump is checked first so leftover coyote time can't turn it into a straight-up jump
-            if (currentState == STATE.WallSliding) // Check for wall jump
-            {
-                WallJump();
-                FinishJump();
-            }
-            else if (canRegularJump) // Check for regular ground jump
+            if (canRegularJump) // Check for regular ground jump
             {
                 RegularJump();
+                FinishJump();
+            }
+            else if (currentState == STATE.WallSliding) // Check for wall jump
+            {
+                WallJump();
                 FinishJump();
             }
             // Gives coyote time on the first jump; double jumps work normally.
@@ -365,6 +355,7 @@ public class Movement : MonoBehaviour
             {
                 RegularJump();
                 FinishJump();
+                coyoteTimeCounter = 0f;
             }
 
             else
@@ -390,7 +381,6 @@ public class Movement : MonoBehaviour
         animator.SetBool("isGrounded", false);
         AudioController.Instance.PlayJumpSFX();
         jumpBufferCounter = 0f;
-        coyoteTimeCounter = 0f; // Any jump consumes coyote time
     }
 
     public void WallJump()
@@ -506,8 +496,6 @@ public class Movement : MonoBehaviour
             // Only change to Grounded if it wasn't already to avoid jump count errors
             if (currentState != STATE.Grounded)
             {
-                CameraManager.Instance.changeCameraLevel(transform.position);
-                CameraManager.Instance.setFollowCameraLevel();
                 animator.SetBool("isGrounded", true);
                 animator.SetBool("isSliding", false); // Landing while sliding down a wall
                 currentState = STATE.Grounded;  // fixes animator issues
