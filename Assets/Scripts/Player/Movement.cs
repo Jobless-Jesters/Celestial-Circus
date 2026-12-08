@@ -28,6 +28,7 @@ public class Movement : MonoBehaviour
     [SerializeField] protected float gravity = 6f;
     [SerializeField] private float _friction = 200f;
     [SerializeField] protected float fallSpeedMultiplier = 2f;
+    [SerializeField] protected float fastFallSpeed = 24f;
     [SerializeField] protected float maxFallSpeed = 18f;
     [SerializeField] protected float maxSpeed = 12f;
     [SerializeField] protected float mass = 1;
@@ -101,6 +102,7 @@ public class Movement : MonoBehaviour
     private PlayerInput playerInput;
     private InputAction _moveAction;
     private InputAction _jumpAction;
+    private InputAction _fastFallAction;
 
     // Start is called before the first frame update
     protected void Start()
@@ -108,6 +110,7 @@ public class Movement : MonoBehaviour
         playerInput = GetComponent<PlayerInput>();
         _moveAction = playerInput.actions.FindAction("Move", true);
         _jumpAction = playerInput.actions.FindAction("Jump", true);
+        _fastFallAction = playerInput.actions.FindAction("FastFall", true);
         playerInput.enabled = false;  // cannot move at start of level
 
         _playerBody = GetComponent<Rigidbody2D>();
@@ -278,12 +281,13 @@ public class Movement : MonoBehaviour
 
             else
             {
+                bool fastFalling = _fastFallAction.IsPressed();
                 // Normal falling physics
                 _playerBody.gravityScale = gravity * fallSpeedMultiplier;
 
                 _playerBody.velocity = new Vector2(
                     _playerBody.velocity.x,
-                    Mathf.Max(_playerBody.velocity.y, -maxFallSpeed)
+                    Mathf.Max(_playerBody.velocity.y, fastFalling ? -fastFallSpeed :-maxFallSpeed )
                 );
             }
         }

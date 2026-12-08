@@ -19767,6 +19767,7 @@ MonoBehaviour:
   gravity: 9.8
   _friction: 200
   fallSpeedMultiplier: 2
+  fastFallSpeed: 36
   maxFallSpeed: 18
   maxSpeed: 12
   mass: 10
@@ -19967,6 +19968,10 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: fb611864-3c6e-4b65-ac2d-d15569d86794
     m_ActionName: Player/Interact[/Keyboard/e]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 4df0a78d-bfa4-4add-9b88-5cd2a43a7a28
+    m_ActionName: Player/FastFall[/Keyboard/s,/Keyboard/downArrow]
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
