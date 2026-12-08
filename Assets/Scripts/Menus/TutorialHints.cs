@@ -12,6 +12,8 @@ public class TutorialHints : MonoBehaviour
         public Sprite sprite;
         public bool showOnStart;    // shown startDelay seconds after the level loads instead of by position
         public Vector2 triggerPoint; // player position inside LevelMenu (the values shown in the Inspector)
+        public Vector2 displayPoint;
+        public float hintShowTime; 
         [HideInInspector] public bool shown;
     }
 
@@ -69,10 +71,10 @@ public class TutorialHints : MonoBehaviour
     {
         hint.shown = true;
         if (current != null) StopCoroutine(current);
-        current = StartCoroutine(Play(hint.sprite));
+        current = StartCoroutine(Play(hint.sprite, hint.hintShowTime, hint.displayPoint));
     }
 
-    private IEnumerator Play(Sprite sprite)
+    private IEnumerator Play(Sprite sprite, float hintShowTime, Vector2 displayPoint)
     {
         // Quickly fade out the previous hint if one is still visible
         float startAlpha = hintImage.color.a;
@@ -83,12 +85,13 @@ public class TutorialHints : MonoBehaviour
         }
 
         hintImage.sprite = sprite;
+        restPosition = displayPoint; 
         float elapsed = 0f;
-        float total = fadeTime + showTime + fadeTime;
+        float total = fadeTime + hintShowTime + fadeTime;
         while (elapsed < total)
         {
             float alpha = elapsed < fadeTime ? elapsed / fadeTime
-                        : elapsed > fadeTime + showTime ? 1f - (elapsed - fadeTime - showTime) / fadeTime
+                        : elapsed > fadeTime + hintShowTime ? 1f - (elapsed - fadeTime - hintShowTime) / fadeTime
                         : 1f;
             float rise = Mathf.SmoothStep(-riseDistance, 0f, Mathf.Clamp01(elapsed / fadeTime));
             float bob = Mathf.Sin(elapsed * bobSpeed * 2f * Mathf.PI) * bobAmount;

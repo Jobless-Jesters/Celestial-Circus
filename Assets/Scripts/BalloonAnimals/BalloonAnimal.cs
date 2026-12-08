@@ -42,7 +42,7 @@ public class BalloonAnimal : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (playerInRange && Input.GetKeyDown(KeyCode.X) && GameController.Instance.getPlayerIsAlive() && isBalloonPopped == false)
+        if (playerInRange && (Input.GetKeyDown(KeyCode.X) || Input.GetKeyDown(KeyCode.E)) && GameController.Instance.getPlayerIsAlive() && isBalloonPopped == false)
         {
             isBalloonPopped = true;  // can only pop balloon once to avoid glitches
 
