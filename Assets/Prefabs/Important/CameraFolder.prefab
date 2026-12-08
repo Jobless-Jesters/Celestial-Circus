@@ -242,14 +242,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea750172705abad41a41052d7dcc8d42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  fallPanAmount: 0.25
+  fallYPanTime: 0.35
+  fallSpeedYDampingChangeThreshold: -15
   currentCamera: {fileID: 6449133197284077462}
-  zoomLensOrthoSize: 30
-  ogLensOrthoSize: 15.76
   cameraLevelTransform: {fileID: 3836490104202038533}
-  currTarget: {fileID: 0}
-  cameraTargetPos: {x: 0, y: 0, z: 0}
-  lerpCamLevelTime: 0.25
-  fallingViewOffset: 7.67
+  ogLensOrthoSize: 15.76
 --- !u!1 &7799863550034273178
 GameObject:
   m_ObjectHideFlags: 0
@@ -279,7 +277,7 @@ Transform:
   m_GameObject: {fileID: 7799863550034273178}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 14.419866, y: 2.0978088, z: -10}
+  m_LocalPosition: {x: 14.419866, y: 2.0978088, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -436,7 +434,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4012291166813825188, guid: 57f890f7e4911374ab36d7bcc6d22ba1, type: 3}
       propertyPath: m_YDamping
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4012291166813825188, guid: 57f890f7e4911374ab36d7bcc6d22ba1, type: 3}
       propertyPath: m_ZDamping
@@ -448,15 +446,15 @@ PrefabInstance:
       objectReference: {fileID: 4227322782529285583}
     - target: {fileID: 8346294796497737314, guid: 57f890f7e4911374ab36d7bcc6d22ba1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.8099995
+      value: 2.7000122
       objectReference: {fileID: 0}
     - target: {fileID: 8346294796497737314, guid: 57f890f7e4911374ab36d7bcc6d22ba1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.9899998
+      value: -0.7299633
       objectReference: {fileID: 0}
     - target: {fileID: 8346294796497737314, guid: 57f890f7e4911374ab36d7bcc6d22ba1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8346294796497737314, guid: 57f890f7e4911374ab36d7bcc6d22ba1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -489,7 +487,7 @@ PrefabInstance:
     - target: {fileID: 8988133994754334956, guid: 57f890f7e4911374ab36d7bcc6d22ba1, type: 3}
       propertyPath: m_Follow
       value: 
-      objectReference: {fileID: 3836490104202038533}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
