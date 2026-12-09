@@ -61,6 +61,7 @@ public class Movement : MonoBehaviour
     public ParticleSystem tightropeLaunchFX;
     public ParticleSystem deathFX;
     public ParticleSystem tightropeChargeFX;
+    public ParticleSystem doubleJumpFX;
 
     [Header("Collision Variables")]
     [SerializeField] public Transform groundCheckPos;
@@ -347,6 +348,7 @@ public class Movement : MonoBehaviour
             {
                 RegularJump();
                 FinishJump();
+                doubleJumpFX.Play();
             }
 
             else
