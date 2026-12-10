@@ -595,6 +595,10 @@ public class Movement : MonoBehaviour
         tightropeChargeFX.Stop();
     }
 
+    public void setSquashAnimation(bool isSquashing)
+    {
+        animator.SetBool("isSquashing", isSquashing);
+    }
     private void OnDrawGizmosSelected()
     {
         // Draws a bounding box for the ground detection collider
