@@ -333,6 +333,7 @@ public class Tightrope2 : MonoBehaviour
         ropeRenderer.colorGradient = notReadyGradient;
         currFlashSpeed = 0;
         flashOffset = 0f;
+        playerMovement.stopTightropeChargeFX();
         StartCoroutine(ReEnableJumpAfterTime(currWaitTime));
     }
 

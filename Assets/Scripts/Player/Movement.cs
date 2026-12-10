@@ -590,6 +590,11 @@ public class Movement : MonoBehaviour
         tightropeChargeFX.Play();
     }
 
+    public void stopTightropeChargeFX()
+    {
+        tightropeChargeFX.Stop();
+    }
+
     private void OnDrawGizmosSelected()
     {
         // Draws a bounding box for the ground detection collider
