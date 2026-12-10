@@ -12,8 +12,7 @@ public class CameraLockOn : MonoBehaviour
         // Pick a level to lock on to during wall jump sequences
         if (collision.CompareTag("Player"))
         {
-            CameraManager.Instance.changeCameraLevel(lockOnLevel);
-            CameraManager.Instance.setFollowCameraLevel();
+            CameraManager.Instance.setFollowLockOn(lockOnLevel);
         }
     }
 
@@ -22,8 +21,7 @@ public class CameraLockOn : MonoBehaviour
         // Restore normal camera tracking
         if (collision.CompareTag("Player"))
         {
-            CameraManager.Instance.changeCameraLevel(collision.transform.position);
-            CameraManager.Instance.setFollowPlayer(collision.transform, false);
+            CameraManager.Instance.setFollowPlayer(collision.transform);
         }
     }
 

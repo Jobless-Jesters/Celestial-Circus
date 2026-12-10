@@ -124,13 +124,6 @@ public class Tightrope2 : MonoBehaviour
         tightropeFlash();
         if (tightropeTimer > 0f && _moveAction.ReadValue<Vector2>().y >= 0f)
             Boost();
-
-        // Ensure camera locked on player before jump
-        if (playerOnRope)
-        {
-            CameraManager.Instance.setFollowPlayer(currentPlayerTransform, true);
-        }
-
     }
 
     // Keep the deforming collider in sync with the physics simulation.
