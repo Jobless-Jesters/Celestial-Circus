@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using Cinemachine;
 using Unity.VisualScripting;
-using UnityEngine.Video;
-using System;
 
 public class CameraManager : MonoBehaviour
 {
@@ -12,31 +10,28 @@ public class CameraManager : MonoBehaviour
     private static CameraManager _instance;
     public static CameraManager Instance { get { return _instance; } }
 
+    [Header("Damping Controls During Jump/Fall")]
+    [SerializeField] private float fallPanAmount = 0.25f;
+    [SerializeField] private float fallYPanTime = 0.35f;
+    public float fallSpeedYDampingChangeThreshold = -15f;
+    public bool isLerpingYDamping { get; private set; }
+    public bool lerpedFromPlayerFalling { get; set; }
+
+    // Coroutines are saved to prevent interference
     private Coroutine lerpYPanCoroutine;
     private Coroutine panCameraCoroutine;
+    private Coroutine followTransitionCoroutine;
+
+    // Camera and camera body
     public CinemachineVirtualCamera currentCamera;
     private CinemachineFramingTransposer framingTransposer;
 
+    // For hugging the camera to the player when they start falling
     private float normYPanAmount;
-    [SerializeField] private float zoomLensOrthoSize = 30f;
-    [SerializeField] private float ogLensOrthoSize = 15.76f;
     private Vector2 startingTrackedObjectOffset;
 
-    [Header("Camera Tracking Variables")]
-    // A semi-static anchor for the camera. Does not change until we jump on a new platform, changes fluidly if we are tracking the player
-    [SerializeField] Transform cameraLevelTransform;
-    // The current target of the camera. Either the cameraLevel or the Player
-    [SerializeField] private Transform currTarget;
-    // The transform of the player we follow
-    private Transform playerFollowTarget;
-    // Our target position. Our camera will be trying to get to this position
-    [SerializeField] Vector3 cameraTargetPos;
-    // How long a lerp takes to complete while tracking player movements across the level
-    [SerializeField] float lerpCamLevelTime = 0.25f;
-    // How fast the camera is moving during the smooth damp. Initialized to zero during swaps
-    private Vector3 cameraLevelVelocity;
-    // Needed to smoothly map camera changes
-    [SerializeField] private float fallingViewOffset = 7.67f;
+    [SerializeField] Transform cameraLevelTransform; // the lock on transform
+    [SerializeField] private float ogLensOrthoSize = 15.76f;  // Our original ortho size
 
     void Awake()
     {
@@ -46,64 +41,91 @@ public class CameraManager : MonoBehaviour
             _instance = this;
         }
 
-        // Get components
         framingTransposer = currentCamera.GetCinemachineComponent<CinemachineFramingTransposer>();
+        normYPanAmount = framingTransposer.m_YDamping;
         startingTrackedObjectOffset = framingTransposer.m_TrackedObjectOffset;
-
-        // Set the current camera target position to the camera level's transform.
-        cameraTargetPos = cameraLevelTransform.position;
     }
 
-    private void Update()
+    public void setFollowPlayer(Transform followTarget)
     {
-        currTarget = playerFollowTarget != null ? playerFollowTarget : cameraLevelTransform;
-
-        // If we swapped to the player, set them as our goal target position
-        if (playerFollowTarget != null)
-            cameraTargetPos = playerFollowTarget.position;
-
-        // Either go to the next platform or smooth onto the player, depending on the cameraTargetPos
-        cameraLevelTransform.position = Vector3.SmoothDamp(cameraLevelTransform.position, cameraTargetPos, ref cameraLevelVelocity, lerpCamLevelTime);
+        TransitionFollow(followTarget, followTarget.position);
     }
 
-
-    public void changeCameraLevel(Vector3 position)
+    public void setFollowLockOn(Vector3 newPos)
     {
-        // When a player jumps on a platform
-        // Make the camera's target position the new position they landed on
-        cameraTargetPos = position;
+        TransitionFollow(cameraLevelTransform, newPos);
     }
 
-    public void setFollowPlayer(Transform transform, bool onTightrope)
+    private void TransitionFollow(Transform followTarget, Vector3 targetPosition)
     {
-        // Swap to the player
-        // Swap only once
-        if (currentCamera.Follow == cameraLevelTransform)
+        // Smooths out transitions between lock on and player following
+        if (followTransitionCoroutine != null) StopCoroutine(followTransitionCoroutine);
+        cameraLevelTransform.position = currentCamera.Follow.position;
+        currentCamera.Follow = cameraLevelTransform;
+        followTransitionCoroutine = StartCoroutine(FollowTransition(followTarget, targetPosition));
+    }
+
+    private IEnumerator FollowTransition(Transform followTarget, Vector3 targetPosition)
+    {
+        // Smoothly move the camera to the target position
+        Vector3 startPosition = cameraLevelTransform.position;
+        float elapsedTime = 0f;
+        while (elapsedTime < 0.25f)
         {
-            playerFollowTarget = transform;  // set the transform we'll be tracking
-            cameraTargetPos = transform.position;  // set our goal target position
+            elapsedTime += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, elapsedTime / 0.25f);
+            cameraLevelTransform.position = Vector3.Lerp(startPosition, followTarget == cameraLevelTransform ? targetPosition : followTarget.position, t);
+            yield return null;
         }
+        if (followTarget != cameraLevelTransform) currentCamera.Follow = followTarget;
+        followTransitionCoroutine = null;
     }
 
-    public void setFollowCameraLevel()
+    public void LerpYDamping(bool isPlayerFalling)
     {
-        // Swap the camera follow target to the cameraLevel
-        // Swap only once
-        if (playerFollowTarget != null || currentCamera.Follow != cameraLevelTransform)
+        if (lerpYPanCoroutine != null)
         {
-            playerFollowTarget = null;  // unlink the player
-            cameraLevelVelocity = Vector3.zero;
-            currentCamera.Follow = cameraLevelTransform;
+            StopCoroutine(lerpYPanCoroutine);
         }
+
+        isLerpingYDamping = false;
+        lerpYPanCoroutine = StartCoroutine(LerpYAction(isPlayerFalling));
     }
 
-    public float getCameraLevelPosY()
+    private IEnumerator LerpYAction(bool isPlayerFalling)
     {
-        return cameraLevelTransform.position.y;
+        isLerpingYDamping = true;
+
+        float startDampAmount = framingTransposer.m_YDamping;
+        float endDampAmount = 0f;
+
+        if (isPlayerFalling)
+        {
+            endDampAmount = fallPanAmount;
+            lerpedFromPlayerFalling = true;
+        }
+        else
+        {
+            endDampAmount = normYPanAmount;
+        }
+
+        float elapsedTime = 0f;
+        while (elapsedTime < fallYPanTime)
+        {
+            elapsedTime += Time.deltaTime;
+
+            float t = Mathf.SmoothStep(0f, 1f, elapsedTime / fallYPanTime);
+            float lerpedPanAmount = Mathf.Lerp(startDampAmount, endDampAmount, t);
+            framingTransposer.m_YDamping = lerpedPanAmount;
+
+            yield return null;
+        }
+
+        framingTransposer.m_YDamping = endDampAmount;
+        isLerpingYDamping = false;
+        lerpYPanCoroutine = null;
     }
 
-
-    // Methods related to camera trigger panning
     public void PanCameraOnContact(float panDistance, float panTime, float zoomTime, PanDirection panDirection, float zoom, bool panToStartingPos)
     {
         if (panCameraCoroutine != null)
