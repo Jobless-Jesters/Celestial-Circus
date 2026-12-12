@@ -51,13 +51,6 @@ public class EndCurtains : MonoBehaviour
         onEnd.Invoke();
     }
 
-    /* public void toggleCurtain(CurtainMode mode)
-    {
-        // Send triggers to the animator to open and close the curtain
-        ApplyCurtainMode(mode);
-        animator.SetTrigger("toggleCurtain");
-        animator.SetBool("isOpen", isOpen);
-    } */
     public void CallCurtainOpenSFX()
     {
         AudioController.Instance.PlayCurtainOpenSFX();
@@ -68,43 +61,5 @@ public class EndCurtains : MonoBehaviour
         AudioController.Instance.PlayCurtainCloseSFX();
     }
 
-    /* private void ApplyCurtainMode(CurtainMode mode)
-    {
-        // Arrange curtains differently depending on the situation
-        // Can also customize speed of animation
-        if (top == null || left == null || right == null || topLeft == null || topRight == null)
-        {
-            return;
-        }
 
-        curtainMode = mode;
-
-        switch (curtainMode)
-        {
-            case CurtainMode.Full:
-                top.SetActive(true);
-                topLeft.SetActive(true);
-                topRight.SetActive(true);
-                left.SetActive(true);
-                right.SetActive(true);
-                animator.speed = 1.0f;
-                break;
-            case CurtainMode.Death:
-                top.SetActive(false);
-                topLeft.SetActive(false);
-                topRight.SetActive(false);
-                left.SetActive(true);
-                right.SetActive(true);
-                animator.speed = 3.2f;
-                break;
-            case CurtainMode.Pause:
-                top.SetActive(true);
-                topLeft.SetActive(false);
-                topRight.SetActive(false);
-                left.SetActive(false);
-                right.SetActive(false);
-                animator.speed = 10f;
-                break;
-        }
-    } */
 }
