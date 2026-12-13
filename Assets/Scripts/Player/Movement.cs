@@ -175,6 +175,8 @@ public class Movement : MonoBehaviour
             animator.SetBool("isGrounded", false);
             animator.SetBool("isSliding", false);
             animator.SetBool("isAlive", false);
+            animator.SetBool("isSquashing", false);
+            animator.SetBool("isFastFalling", false);
             spriteRenderer.color = deathColour;
         }
         else
@@ -201,6 +203,15 @@ public class Movement : MonoBehaviour
         animator.SetFloat("yVelocity", _playerBody.velocity.y);
         animator.SetFloat("magnitude", Mathf.Abs(_playerBody.velocity.x));
         animator.SetBool("isGliding", IsGliding());
+
+        if (_fastFallAction.IsPressed() && currentState == STATE.Falling)
+        {
+            animator.SetBool("isFastFalling", true);
+        }
+        else
+        {
+            animator.SetBool("isFastFalling", false);
+        }
     }
 
     private bool _wasTwirling = false;
@@ -279,7 +290,6 @@ public class Movement : MonoBehaviour
     {
         if (currentState == STATE.Falling)
         {
-
             if (IsGliding())
             {
                 // Reduced gravity while gliding
@@ -296,13 +306,15 @@ public class Movement : MonoBehaviour
             else
             {
                 bool fastFalling = _fastFallAction.IsPressed();
+
                 // Normal falling physics
                 _playerBody.gravityScale = gravity * fallSpeedMultiplier;
 
                 _playerBody.velocity = new Vector2(
                     _playerBody.velocity.x,
-                    Mathf.Max(_playerBody.velocity.y, fastFalling ? -fastFallSpeed :-maxFallSpeed )
+                    Mathf.Max(_playerBody.velocity.y, fastFalling ? -fastFallSpeed : -maxFallSpeed)
                 );
+
             }
         }
         else if (currentState == STATE.WallSliding)
@@ -384,6 +396,7 @@ public class Movement : MonoBehaviour
     private void FinishJump()
     {
         currentState = STATE.Falling;
+        coyoteTimeCounter = 0f;
         animator.SetBool("isGrounded", false);
         AudioController.Instance.PlayJumpSFX();
         jumpBufferCounter = 0f;
