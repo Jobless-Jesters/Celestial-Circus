@@ -5060,18 +5060,18 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 3737608415865236662, guid: 47005e0bfd5c7ee44823f6a9ca26e1af, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.55
   m_Pitch: 1
   Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
   Priority: 128
-  DopplerLevel: 1
+  DopplerLevel: 0
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 50
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 2
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -5079,19 +5079,28 @@ AudioSource:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0
+      time: 0.002
       value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
+      inWeight: 0
+      outWeight: 0
     - serializedVersion: 3
-      time: 1
+      time: 0.5746994
+      value: 0.9138527
+      inSlope: -1.002004
+      outSlope: -1.002004
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.68877727
       value: 0
-      inSlope: 0
-      outSlope: 0
+      inSlope: -2.7431357
+      outSlope: -2.7431357
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
@@ -5104,7 +5113,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -5133,7 +5142,7 @@ AudioSource:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0
+      time: 0.0038318634
       value: 1
       inSlope: 0
       outSlope: 0
@@ -5184,10 +5193,10 @@ MonoBehaviour:
   framesPerSecond: 20
   warningTint: {r: 1, g: 1, b: 1, a: 0.35}
   audioSource: {fileID: 7486595275551446306}
-  warningSFX: {fileID: 0}
+  warningSFX: {fileID: 8300000, guid: 70918c851500448e69509eb20f5c15eb, type: 3}
   igniteSFX: {fileID: 0}
-  activeLoopSFX: {fileID: 0}
-  extinguishSFX: {fileID: 0}
+  activeLoopSFX: {fileID: 8300000, guid: 32e765bfce4f44dbbbc69e2669af8abe, type: 3}
+  extinguishSFX: {fileID: 8300000, guid: 1e3a7333275344ac3a493e8c828a343e, type: 3}
   killCollider: {fileID: 5510923411988625703}
   fireSparksFX: {fileID: 8141544470671318605}
   fireGlowLight: {fileID: 5717557612042081641}

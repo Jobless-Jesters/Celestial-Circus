@@ -49,13 +49,17 @@ public class AudioController : MonoBehaviour
     [SerializeField] public AudioClip jumpSFX;
     [SerializeField] public AudioClip twirlSFX;
     [SerializeField] public AudioClip hurtSFX;
+    [SerializeField] public AudioClip landSFX;
+    [SerializeField] public AudioClip barlandSFX;
+    [SerializeField] public AudioClip drumlandSFX;
+    [SerializeField] public AudioClip tightropelandSFX;
     [Header("UI SFX")]
     [SerializeField] public AudioClip levelselectSFX;
     [SerializeField] public AudioClip uibuttonSFX;
     [SerializeField] public AudioClip curtainopenSFX;
     [SerializeField] public AudioClip curtaincloseSFX;
     [Header("Environment SFX")]
-    [SerializeField] public AudioClip swingingStarSFX;
+    [SerializeField] public AudioClip balloonSFX;
     [SerializeField] public AudioClip tightropeminboostSFX;
     [SerializeField] public AudioClip tightropemedboostSFX;
     [SerializeField] public AudioClip tightropemaxboostSFX;
@@ -171,6 +175,26 @@ public class AudioController : MonoBehaviour
         }
     }
     
+    public void PlayLandSFX()
+    {
+        if (barMaterial)
+        {
+            subsfxSource.PlayOneShot(barlandSFX);
+        }
+        else if (drumMaterial)
+        {
+            subsfxSource.PlayOneShot(drumlandSFX);
+        }
+        else if (ropeMaterial)
+        {
+            subsfxSource.PlayOneShot(tightropelandSFX);
+        }
+        else
+        {
+            subsfxSource.PlayOneShot(landSFX);
+        }
+    }
+    
     public void PlayDrumBounceSFX()
     {
         subsfxSource.PlayOneShot(drumbounceSFX);
@@ -248,9 +272,9 @@ public class AudioController : MonoBehaviour
     
     // Environment
 
-    public void PlayTightropeMinBoostSFX()
+    public void PlayBalloonSFX()
     {
-        sfxSource.PlayOneShot(tightropeminboostSFX);
+        sfxSource.PlayOneShot(balloonSFX);
     }
     
     public void PlayTightropeMedBoostSFX()

@@ -842,11 +842,15 @@ MonoBehaviour:
   jumpSFX: {fileID: 8300000, guid: 99aebf4d53eff4ef4b720c79426e1339, type: 3}
   twirlSFX: {fileID: 8300000, guid: 8355107a8958a4d5cb8cbc39783aa4b1, type: 3}
   hurtSFX: {fileID: 8300000, guid: 73c24187843c642e8b646c80c680eebc, type: 3}
+  landSFX: {fileID: 8300000, guid: fde31d7bc21cb43439e27e1e4695645b, type: 3}
+  barlandSFX: {fileID: 8300000, guid: f424022c0e907423b9101567e9119d9f, type: 3}
+  drumlandSFX: {fileID: 8300000, guid: 09dfd2dcf02f947139edde0849358847, type: 3}
+  tightropelandSFX: {fileID: 8300000, guid: fde31d7bc21cb43439e27e1e4695645b, type: 3}
   levelselectSFX: {fileID: 8300000, guid: 50a90035f002b41c8a709d9f91207a18, type: 3}
   uibuttonSFX: {fileID: 8300000, guid: 87aca1b0affa5489bb41538a88a932fa, type: 3}
   curtainopenSFX: {fileID: 8300000, guid: 98ecf9599522d4657b3eb0a8db8ac580, type: 3}
   curtaincloseSFX: {fileID: 8300000, guid: 71b614c8bf74740a6b059736126714ac, type: 3}
-  swingingStarSFX: {fileID: 0}
+  balloonSFX: {fileID: 8300000, guid: 84eea96239bf843559032bfc6635f8fd, type: 3}
   tightropeminboostSFX: {fileID: 0}
   tightropemedboostSFX: {fileID: 0}
   tightropemaxboostSFX: {fileID: 0}

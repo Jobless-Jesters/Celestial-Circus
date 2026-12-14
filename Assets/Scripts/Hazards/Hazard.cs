@@ -20,6 +20,7 @@ public class Hazard : MonoBehaviour
     [SerializeField, DraggablePoint] public Vector3 endPoint;
     [SerializeField] public float cycleTime = 1f; // How long it takes to comeplete a cycle (there and back)
     [SerializeField] public ArcDirection arcDirection = ArcDirection.Clockwise;
+
     
     private float progress;
     private int direction; // 1 means towards end, -1 means towards start
@@ -93,7 +94,7 @@ public class Hazard : MonoBehaviour
             Gizmos.DrawWireSphere(endPoint, 0.15f);
         }
     }
-
+    
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player") && GameController.Instance.getPlayerIsAlive())

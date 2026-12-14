@@ -45,7 +45,7 @@ public class BalloonAnimal : MonoBehaviour
         if (playerInRange && (Input.GetKeyDown(KeyCode.X) || Input.GetKeyDown(KeyCode.E)) && GameController.Instance.getPlayerIsAlive() && isBalloonPopped == false)
         {
             isBalloonPopped = true;  // can only pop balloon once to avoid glitches
-
+            AudioController.Instance.PlayBalloonSFX();
             if (mask == "comedy")
             {
                 GameController.Instance.setHasComedyMask(true);
