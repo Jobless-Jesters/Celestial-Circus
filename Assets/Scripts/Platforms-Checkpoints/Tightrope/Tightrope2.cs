@@ -255,6 +255,7 @@ public class Tightrope2 : MonoBehaviour
             {
                 _jumpAction.Disable();
                 tightropeTimer += Time.fixedDeltaTime;
+                playerMovement.setSquashAnimation(true);
 
                 // Only play once when pressing down starts
                 if (!hasPlayedStretchSFX)
@@ -278,6 +279,7 @@ public class Tightrope2 : MonoBehaviour
         if (state != RopeState.Idle)
         {
             springVelocity = -reboundKick;
+            playerMovement.setSquashAnimation(false);
             StartCoroutine(ReleasePlayerFromRope());
             if (state == RopeState.MinBoost)
             {
@@ -333,6 +335,7 @@ public class Tightrope2 : MonoBehaviour
         ropeRenderer.colorGradient = notReadyGradient;
         currFlashSpeed = 0;
         flashOffset = 0f;
+        playerMovement.stopTightropeChargeFX();
         StartCoroutine(ReEnableJumpAfterTime(currWaitTime));
     }
 

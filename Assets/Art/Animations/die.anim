@@ -22,27 +22,27 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: -316828360, guid: 27cba5053eb1e604daf7e37c99fcf196, type: 3}
-    - time: 0.083333336
+    - time: 0.05
       value: {fileID: -1221840725, guid: 27cba5053eb1e604daf7e37c99fcf196, type: 3}
-    - time: 0.16666667
+    - time: 0.1
       value: {fileID: -2001845093, guid: 27cba5053eb1e604daf7e37c99fcf196, type: 3}
-    - time: 0.25
+    - time: 0.15
       value: {fileID: -306674906, guid: 27cba5053eb1e604daf7e37c99fcf196, type: 3}
-    - time: 0.33333334
+    - time: 0.2
       value: {fileID: -377673379, guid: 27cba5053eb1e604daf7e37c99fcf196, type: 3}
-    - time: 0.38333333
+    - time: 0.21666667
       value: {fileID: 2028155073, guid: 27cba5053eb1e604daf7e37c99fcf196, type: 3}
-    - time: 0.43333334
+    - time: 0.23333333
       value: {fileID: -248274851, guid: 27cba5053eb1e604daf7e37c99fcf196, type: 3}
-    - time: 0.48333332
+    - time: 0.25
       value: {fileID: -1651191477, guid: 27cba5053eb1e604daf7e37c99fcf196, type: 3}
-    - time: 0.51666665
+    - time: 0.26666668
       value: {fileID: -958539296, guid: 27cba5053eb1e604daf7e37c99fcf196, type: 3}
-    - time: 0.55
+    - time: 0.28333333
       value: {fileID: -1981528770, guid: 27cba5053eb1e604daf7e37c99fcf196, type: 3}
-    - time: 0.5833333
+    - time: 0.3
       value: {fileID: -1981528770, guid: 27cba5053eb1e604daf7e37c99fcf196, type: 3}
-    - time: 0.6
+    - time: 0.33333334
       value: {fileID: -1171378946, guid: 27cba5053eb1e604daf7e37c99fcf196, type: 3}
     - time: 1.3333334
       value: {fileID: -1171378946, guid: 27cba5053eb1e604daf7e37c99fcf196, type: 3}
@@ -106,7 +106,7 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
-  - time: 0.48333332
+  - time: 0.26666668
     functionName: playDeathFX
     data: 
     objectReferenceParameter: {fileID: 0}
