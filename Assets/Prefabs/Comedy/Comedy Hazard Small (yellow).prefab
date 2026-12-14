@@ -9713,8 +9713,8 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 2029934921
-  m_SortingLayer: 8
+  m_SortingLayerID: 1290447203
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -10019,6 +10019,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56494734a06e3d74dabc607f97fa2405, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  audioSource: {fileID: 0}
+  hazardLoopSFX: {fileID: 8300000, guid: b8cf1a7d8c6624e929360a4ccb643f38, type: 3}
   movementType: 0
   endPoint: {x: -1.4128475, y: 13.157154, z: 0}
   cycleTime: 7
