@@ -142,7 +142,7 @@ public class FlameHazard : MonoBehaviour
         switch (State)
         {
             case FlameState.Inactive:
-                spriteRenderer.enabled = false;
+                spriteRenderer.enabled = true;
                 break;
 
             case FlameState.Warning:
