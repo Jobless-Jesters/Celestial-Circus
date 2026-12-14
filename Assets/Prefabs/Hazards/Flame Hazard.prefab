@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2586463714374224238}
   - component: {fileID: 4142298582353606837}
   m_Layer: 0
-  m_Name: Light 2D
+  m_Name: spotlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -358,6 +358,8 @@ MonoBehaviour:
   activeLoopSFX: {fileID: 0}
   extinguishSFX: {fileID: 0}
   killCollider: {fileID: 5310716889726771447}
+  fireSparksFX: {fileID: 6687640108322630271}
+  fireGlowLight: {fileID: 4137866326571670413}
 --- !u!1 &3719959977050213620
 GameObject:
   m_ObjectHideFlags: 0
@@ -385,7 +387,7 @@ Transform:
   m_GameObject: {fileID: 3719959977050213620}
   serializedVersion: 2
   m_LocalRotation: {x: 1, y: -0, z: -0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: 0.5}
+  m_LocalPosition: {x: 0, y: 0.94, z: 0.5}
   m_LocalScale: {x: 1, y: -1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -408,7 +410,7 @@ ParticleSystem:
   emitterVelocityMode: 1
   looping: 1
   prewarm: 1
-  playOnAwake: 1
+  playOnAwake: 0
   useUnscaledTime: 0
   autoRandomSeed: 1
   startDelay:
@@ -527,7 +529,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 40
+      scalar: 11.09
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -579,22 +581,22 @@ ParticleSystem:
         m_RotationOrder: 4
     startColor:
       serializedVersion: 2
-      minMaxState: 1
+      minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 1, g: 0.5858655, b: 0, a: 1}
+      maxColor: {r: 0.9203977, g: 0.53144646, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 1, g: 0.59826875, b: 0, a: 1}
-        key1: {r: 1, g: 0, b: 0.8718791, a: 1}
-        key2: {r: 1, g: 0, b: 0.13999987, a: 0}
+        key0: {r: 0.9843137, g: 0.5921569, b: 1, a: 1}
+        key1: {r: 0.9843137, g: 0.5921569, b: 1, a: 1}
+        key2: {r: 1, g: 1, b: 1, a: 0}
         key3: {r: 1, g: 1, b: 1, a: 0}
         key4: {r: 1, g: 1, b: 1, a: 0}
         key5: {r: 1, g: 1, b: 1, a: 0}
         key6: {r: 1, g: 1, b: 1, a: 0}
         key7: {r: 1, g: 1, b: 1, a: 0}
         ctime0: 0
-        ctime1: 13236
-        ctime2: 29041
+        ctime1: 65535
+        ctime2: 65535
         ctime3: 65535
         ctime4: 65535
         ctime5: 65535
@@ -610,7 +612,7 @@ ParticleSystem:
         atime7: 0
         m_Mode: 0
         m_ColorSpace: 0
-        m_NumColorKeys: 4
+        m_NumColorKeys: 2
         m_NumAlphaKeys: 2
       minGradient:
         serializedVersion: 2
@@ -1658,7 +1660,7 @@ ParticleSystem:
         m_RotationOrder: 4
     separateAxes: 0
   ColorModule:
-    enabled: 1
+    enabled: 0
     gradient:
       serializedVersion: 2
       minMaxState: 1
@@ -1845,7 +1847,7 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: 21300000, guid: 4ee3044b67ae184459b10660f3fa7dbb, type: 3}
+    - sprite: {fileID: 21300000, guid: 76aa668a78724c048a46525319ab67ca, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:
@@ -5135,7 +5137,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 30532d5157aad2b4889dc68b4eb7d775, type: 2}
+  - {fileID: 0}
   - {fileID: 2100000, guid: 30532d5157aad2b4889dc68b4eb7d775, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -5200,7 +5202,7 @@ GameObject:
   - component: {fileID: 2144453182379010359}
   - component: {fileID: 4137866326571670413}
   m_Layer: 0
-  m_Name: Light 2D (2)
+  m_Name: fireLight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5237,7 +5239,7 @@ MonoBehaviour:
   m_LightType: 1
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 1
-  m_Color: {r: 1, g: 0.80817604, b: 0.9696608, a: 1}
+  m_Color: {r: 1, g: 0.80784315, b: 0.96862745, a: 1}
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeIntensityEnabled: 0

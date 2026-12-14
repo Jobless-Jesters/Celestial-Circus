@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 // A flame that cycles Inactive -> Warning -> Active -> Extinguishing and only kills the player while Active.
 // Uses the same death/respawn calls as Hazard.cs. Artwork and audio are plain Inspector fields, so the
@@ -46,6 +47,9 @@ public class FlameHazard : MonoBehaviour
     [Tooltip("Trigger that kills the player while Active. Defaults to the Collider2D on this object.")]
     [SerializeField] public Collider2D killCollider;
 
+    [Header("Special Effects GameObjects")]
+    [SerializeField] private ParticleSystem fireSparksFX;
+    [SerializeField] private Light2D fireGlowLight;
     public FlameState State { get; private set; }
     public bool IsDangerous => State == FlameState.Active;
 
@@ -143,9 +147,13 @@ public class FlameHazard : MonoBehaviour
         {
             case FlameState.Inactive:
                 spriteRenderer.enabled = true;
+                fireSparksFX.Stop();
+                fireGlowLight.enabled = false;
                 break;
 
             case FlameState.Warning:
+                fireSparksFX.Play();
+                fireGlowLight.enabled = false;
                 if (HasFrames(ignitionFrames))
                     ShowFrame(ignitionFrames, PlayOnceIndex(ignitionFrames, warningDuration), baseColor);
                 else
@@ -153,16 +161,22 @@ public class FlameHazard : MonoBehaviour
                 break;
 
             case FlameState.Active:
+                fireSparksFX.Stop();
+                fireGlowLight.enabled = true;
                 ShowFrame(activeFrames, LoopIndex(activeFrames), baseColor);
                 break;
 
             case FlameState.Extinguishing:
+                fireSparksFX.Play();
+                fireGlowLight.enabled = false;
                 if (HasFrames(extinguishFrames))
                 {
                     ShowFrame(extinguishFrames, PlayOnceIndex(extinguishFrames, extinguishDuration), baseColor);
                 }
                 else
                 {
+                    fireSparksFX.Stop();
+                    fireGlowLight.enabled = false;
                     float fade = extinguishDuration > 0f ? 1f - Mathf.Clamp01(stateTime / extinguishDuration) : 0f;
                     Color c = baseColor;
                     c.a *= fade;
