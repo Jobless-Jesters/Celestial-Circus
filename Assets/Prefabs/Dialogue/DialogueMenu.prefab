@@ -577,8 +577,18 @@ MonoBehaviour:
   soundsByID:
   - id: Comedy
     clip: {fileID: 8300000, guid: d9bc13d8a63b64949ab19671b6624320, type: 3}
+  - id: Comedy 2
+    clip: {fileID: 8300000, guid: 236ee3c546f0f4a0ba08b6248da8e47e, type: 3}
+  - id: Comedy 3
+    clip: {fileID: 8300000, guid: 2674ffd99da224358bd9554f837d464f, type: 3}
   - id: Tragedy
     clip: {fileID: 8300000, guid: b54a4f7b1e680467684a5ac769c9ebb4, type: 3}
+  - id: Tragedy 2
+    clip: {fileID: 8300000, guid: e60218c84e9774ed5bc78233ee3afdb9, type: 3}
+  - id: Tragedy 3
+    clip: {fileID: 8300000, guid: 542317b8693b64c5f91d31870e9fed9f, type: 3}
+  - id: Clown
+    clip: {fileID: 8300000, guid: 92abbcf821a5949d586afd26fccac48c, type: 3}
 --- !u!82 &6368236958586301892
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1471,7 +1481,6 @@ MonoBehaviour:
   nameLabel: {fileID: 8670079341587678605}
   advanceArrow: {fileID: 3048543325773452353}
   animator: {fileID: 88628172739686866}
-  newController: {fileID: 9100000, guid: 921425159756ffc42b23c8f72ef593ae, type: 2}
   charactersPerSecond: 45
   isOpen: 0
   isActive: 0

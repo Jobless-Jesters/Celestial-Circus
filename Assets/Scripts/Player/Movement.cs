@@ -521,6 +521,7 @@ public class Movement : MonoBehaviour
                 jumpsRemaining = maxJumps;
                 coyoteTimeCounter = coyoteTime;
                 dustFX.Play();
+                AudioController.Instance.PlayLandSFX();
             }
         }
         else
